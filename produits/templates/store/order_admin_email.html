@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Nouvelle commande - #{{ order.transaction_id }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f9f9f9; color: #333; margin:0; padding:0; }
+    .container { max-width: 700px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0px 2px 6px rgba(0,0,0,0.1);}
+    h1 { color: #2c3e50; font-size: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ddd; padding: 10px; }
+    th { background-color: #2c3e50; color: white; text-align: left; }
+    .summary { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Nouvelle commande reçue - #{{ order.transaction_id }}</h1>
+    <p>Client : {{ customer_name }} ({{ customer_email }})</p>
+    <p>Date : {{ order.date_ordered }}</p>
+
+    <h2>Détails de la commande :</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Quantité</th>
+          <th>Prix unitaire</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ item.product.name }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.product.price }} DH</td>
+          <td>{{ item.get_total }} DH</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="summary">
+      <p><strong>Sous-total :</strong> {{ order.get_cart_total }} DH</p>
+      <p><strong>Frais de livraison :</strong> {% if order.shipping %}30 DH{% else %}Gratuit{% endif %}</p>
+      <p><strong>Total :</strong> {% if order.shipping %}{{ order.get_cart_total|add:"30" }} DH{% else %}{{ order.get_cart_total }} DH{% endif %}</p>
+    </div>
+
+    {% if shipping_address %}
+    <h2>Adresse de livraison :</h2>
+    <p>
+      {{ shipping_address.address }} <br>
+      {{ shipping_address.city }}, {{ shipping_address.state }} <br>
+      {{ shipping_address.zipcode }} <br>
+      {% if shipping_address.country %}{{ shipping_address.country }}{% endif %}
+    </p>
+    {% endif %}
+  </div>
+</body>
+</html>

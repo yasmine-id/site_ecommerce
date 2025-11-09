@@ -1,0 +1,70 @@
+{% extends 'store/main.html' %}
+{% load static %}
+{% block full_width_content %}
+<!-- Start Hero Section -->
+ <br><br>
+ 
+<div class="hero shop-hero" style="background-image: url('{% static "Images/photo-online-shoping.png" %}'); background-size: contain; background-repeat: no-repeat; background-position: center center;">
+  <div class="container">
+    <div class="intro-excerpt animate-hero">
+      <h1 class="shop-title">
+        Bienvenue dans <br>
+        <span class="d-block text-primary">La Boutique Tout-en-Un ✨</span>
+      </h1>
+      <p class="mb-4">
+        Mode, beauté, accessoires et déco : explorez des collections variées, pensées pour tous vos styles et vos envies.
+      </p>
+      <p>
+        <a href="#" class="btn btn-hero me-2">Découvrir les nouveautés</a>
+        <a href="#" class="btn btn-hero">Voir les meilleures ventes</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+
+<!--<div class="hero" style="background-image: url('{% static "Images/photo-online-shoping.jpg" %}');">
+  <div class="container">
+    <div class="intro-excerpt animate-hero">
+       <h1>
+        Bienvenue dans <br>
+        <span class="d-block text-primary">La Boutique Tout-en-Un ✨</span>
+      </h1>
+      <p class="mb-4">
+        Mode, beauté, accessoires et déco : explorez des collections variées, pensées pour tous vos styles et vos envies.
+      </p>
+      <p>
+        <a href="#" class="btn btn-hero me-2">Découvrir la collection</a>
+        <a href="#" class="btn btn-hero">En savoir plus</a>
+      </p>
+    </div>
+  </div>
+</div>-->
+
+
+
+
+{% endblock %}
+
+<br><br><br><br><br><br><br><br>
+
+{% block content %}
+
+	<div class="row">
+        {% for product in products %}
+		<div class="col-lg-4">
+			<img class="thumbnail" src="{{product.imageURL}}">
+			<div class="box-element product">
+				<h6><strong>{{product.name}}</strong></h6>
+				<hr>
+
+				<button data-product="{{product.id}}" data-action="add" class="btn btn-outline-secondary add-btn update-cart">Ajouter au panier</button>
+				<a class="btn btn-outline-success" href="{% url 'product_detail' product.id %}">Voir</a>
+				<h4 style="display: inline-block; float: right"><strong>{{product.price|floatformat:2}} Dh</strong></h4>
+
+			</div>
+		</div>
+        {% endfor %}
+	</div>
+
+{% endblock content %}

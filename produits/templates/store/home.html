@@ -1,0 +1,31 @@
+{% extends 'store/main.html' %}
+{% load static %}
+
+{% block content %}
+<div class="home-hero">
+  <h1>Bienvenue sur <span class="highlight">La Grande Boutique</span></h1>
+  <p>Découvrez nos univers et trouvez tout ce qui vous inspire ✨</p>
+
+  <div class="categories-grid">
+
+
+    <!-- Shop -->
+    <a href="{% url 'shop' %}" class="category-card">
+      <img src="{% static 'images/shopping-bag.png' %}" alt="Shop">
+      <div class="category-info">
+        <h3>🛍️ Shop</h3>
+        <p>Votre destination pour tous vos produits préférés, en un seul endroit.</p>
+      </div>
+    </a>
+
+    <!-- Décorations -->
+    <a href="{% url 'home_design' %}" class="category-card">
+      <img src="{% static 'images/armchair.png' %}" alt="Décorations">
+      <div class="category-info">
+        <h3>🏡 Home Design</h3>
+        <p>Transformez votre maison en un espace chaleureux.</p>
+      </div>
+    </a>
+  </div>
+</div>
+{% endblock %}

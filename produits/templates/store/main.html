@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>Ecom</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1" />
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+
+    <link rel="stylesheet" type="text/css" href="{% static 'css/main.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Raleway:wght@700&display=swap" rel="stylesheet">
+
+
+    <script type="text/javascript">
+        // 1. Fonction pour lire un cookie
+        function getCookie(name) {
+            var cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                var cookies = document.cookie.split(';');
+                for (var i = 0; i < cookies.length; i++) {
+                    var cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // 2. Initialisation des variables globales
+        var user = '{{request.user}}';
+        var csrftoken = getCookie('csrftoken');
+        
+        // 3. INITIALISATION DU PANIER (CRITIQUE POUR LES INVITÉS)
+        var cart = JSON.parse(getCookie('cart'));
+
+        // Si le cookie n'existe pas ou est null, on initialise un panier vide et on le crée
+        if (cart == null || cart == undefined){
+            cart = {};
+            // Définit une expiration pour éviter les conflits de cache/domaine
+            var date = new Date();
+            date.setTime(date.getTime() + (7*24*60*60*1000)); // 7 jours
+            var expires = "; expires=" + date.toUTCString();
+
+            document.cookie ='cart=' + JSON.stringify(cart) + expires + ";path=/"
+        }
+        
+        console.log('Current Cart State (main.html):', cart);
+    </script>
+
+</head>
+<body>
+<nav class="navbar" style="background-color:#748C69; height:50px;">
+    <div class="marquee-container">
+        <p class="marquee-text">
+            Profitez de la livraison gratuite dès l'achat de 3 article ou plus. 💐
+        </p>
+    </div>
+</nav>
+
+<br>
+
+<div class="btn-group-custom">
+    <a href="{% url 'home' %}" class="site-logo">
+        <img src="{% static 'images/logo1.jpg' %}" alt="Logo">
+    </a>
+
+    <div class="site-title">
+        <span class="logo-text">Boutique Créative</span>
+    </div>
+
+    <div class="icons-group">
+        <div class="btn-rond" style="background-color: #F2F2F2; position: relative;">
+            <a href="{% url 'cart' %}">
+                <img id="cart-icon" src="{% static 'images/panier.png' %}" alt="Cart">
+            </a>
+            <p id="cart-total">{{cartItems}}</p>
+        </div>
+        <button class="btn-rond" id="menu-icon">
+            <img src="{% static 'images/menu.png' %}" alt="Menu">
+        </button>
+
+    </div>
+</div>
+
+<div id="sideMenu" class="side-menu">
+    <div class="side-menu-header">
+        <h2>Boutique Créative</h2>
+        <a href="javascript:void(0)" class="closebtn" onclick="closeMenu()">&times;</a>
+    </div>
+    <ul class="side-menu-links">
+        <li><a href="{% url 'home' %}">🏠 Accueil</a></li>
+        <li><a href="{% url 'shop' %}">🛍️ Shop</a></li>
+        <li><a href="{% url 'home_design' %}">🖼️ Home Design</a></li>
+        <li><a href="{% url 'cart' %}">🛒 Mon Panier</a></li>
+        <li><a href="#">📞 Contact</a></li>
+    </ul>
+</div>
+
+<div id="overlay" class="overlay" onclick="closeMenu()"></div>
+{% block full_width_content %}
+{% endblock full_width_content %}
+
+<div class="container">
+    <br>
+    {% block content %}
+
+
+    {% endblock content %}
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+<script type="text/javascript" src="{% static 'js/cart.js' %}"></script>
+<script>
+    const menuIcon = document.getElementById("menu-icon");
+    const sideMenu = document.getElementById("sideMenu");
+    const overlay = document.getElementById("overlay");
+
+    menuIcon.addEventListener("click", function(e) {
+        e.preventDefault();
+        sideMenu.style.width = "300px";
+        overlay.style.display = "block";
+        setTimeout(() => overlay.style.opacity = "1", 10);
+    });
+
+    function closeMenu() {
+        sideMenu.style.width = "0";
+        overlay.style.opacity = "0";
+        setTimeout(() => overlay.style.display = "none", 300);
+    }
+</script>
+
+
+</body>
+</html>
